@@ -182,17 +182,20 @@ const defRules=()=>({
   skip:[['2026-11-16','2026-11-20'],['2027-01-25','2027-02-05'],['2027-03-08','2027-03-12']],
   labels:[['2026-11-16','2026-11-20','Ara tatil'],['2027-01-25','2027-02-05','Yarıyıl tatili'],['2027-03-08','2027-03-12','Ara tatil']]
 });
-const defaults=()=>({settings:{school:'',teacher:'',principal:'',colleagues:''},maxHours:8,classes:{},att:{},subjects:{},schedule:[],notes:{},rules:defRules()});
+const defaults=()=>({settings:{school:'',teacher:'',principal:'',colleagues:''},maxHours:8,classes:{},att:{},subjects:{},schedule:[],notes:{},rules:defRules(),rulesV:2});
 
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3500)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Kayıt yapılamadı: Depolama alanı dolu.')}}
 
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.subjects)return Object.assign(defaults(),d)}catch(e){}return defaults()}
+function fixRules(d){if(d.rulesV>=2)return d;d.rules=d.rules||defRules();d.rules.skip=d.rules.skip||[];d.rules.labels=d.rules.labels||[];
+ if(!d.rules.skip.some(x=>x[0]==='2026-11-16'))d.rules.skip.unshift(['2026-11-16','2026-11-20']);
+ if(!d.rules.labels.some(x=>x[0]==='2026-11-16'))d.rules.labels.unshift(['2026-11-16','2026-11-20','Ara tatil']);d.rulesV=2;return d}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.subjects)return Object.assign(defaults(),fixRules(d))}catch(e){}return defaults()}
 
 function weeks(){const r=S.rules,o=[],e=pd(r.end);let d=pd(r.start),n=0;
  while(d<=e){const inR=x=>d>=pd(x[0])&&d<=pd(x[1]),sk=r.skip.some(inR),lb=r.labels.find(inR);o.push({i:o.length,s:d,e:ad(d,4),skip:sk,label:lb?lb[2]:'',n:sk?0:++n});d=ad(d,7)}return o}
 
-let S=load(); S.rules.skip=S.rules.skip.filter(x=>x[0]!=='2026-11-16'); let W=weeks();if(!W.length){S.rules=defRules();W=weeks()}
+let S=load(); let W=weeks();if(!W.length){S.rules=defRules();W=weeks()}
 function curWeek(){const t=new Date();t.setHours(0,0,0,0);const i=W.findIndex(w=>t<=ad(w.e,2));return i<0?W.length-1:i}
 
 let ui={view:'week',week:curWeek(),day: Math.min(Math.max(new Date().getDay() - 1, 0), 4),subj:null,msg:null,dlg:null};
@@ -213,13 +216,16 @@ function getMaxHourCount() {
 
 function parseOut(t){const main=[],comps=[];String(t||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(l=>{if(/^[a-zçğıöşü]\)/i.test(l))comps.push(l);else if(!/^süreç bileşenleri:?$/i.test(l))main.push(l)});return{main,comps}}
 
+const XL=[['assessment','Ölçme ve değerlendirme'],['explanation','Kazanım açıklaması'],['methods','Yöntem ve teknikler'],['sdb','Sosyal-duygusal öğrenme becerileri'],['values','Değerler'],['literacy','Okuryazarlık becerileri'],['enrich','Zenginleştirme'],['support','Destekleme']];
+function extraHTML(r){const x=XL.filter(a=>r[a[0]]);
+ return(r.days?'<div class="pl"><span class="mut">Belirli gün ve haftalar: </span>'+esc(r.days)+'</div>':'')+(x.length?'<details class="pl"><summary>Plan ayrıntıları</summary>'+x.map(a=>'<div style="margin-top:8px"><b>'+a[1]+'</b><br><span style="white-space:pre-line">'+esc(r[a[0]])+'</span></div>').join('')+'</details>':'')}
 function planHTML(sub,w,k){const wk=W[w];
  if(!S.subjects[sub])return'<p class="warn">“'+esc(sub)+'” ders verisi eksik.</p>';
  if(wk.skip)return'<p class="mut">Tatil ('+esc(wk.label)+').</p>';
  const r=row(sub,w);if(!r)return'<p class="mut">Planda satır yok.</p>';
  const p=parseOut(r.outcomes),c=gn(k).comps||{};
  return'<div class="pl"><div><span class="mut">Ünite: </span>'+esc(r.unit)+'</div><div><span class="mut">Konu: </span>'+esc(r.content)+'</div>'+(r.keywords&&r.keywords!=='-'?'<div><span class="mut">Kavramlar: </span>'+esc(r.keywords)+'</div>':'')+
- '<div class="oc">'+p.main.map(esc).join('<br>')+'</div>'+(p.comps.length?'<div class="mut" style="margin-top:8px">Süreç Bileşenleri:</div>'+p.comps.map(x=>{const l=x[0].toLowerCase();return'<label class="cb"><input type="checkbox" data-a="comp" data-c="'+esc(l)+'"'+(c[l]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join(''):'')+'</div>'}
+ '<div class="oc">'+p.main.map(esc).join('<br>')+'</div>'+(p.comps.length?'<div class="mut" style="margin-top:8px">Süreç Bileşenleri:</div>'+p.comps.map(x=>{const l=x[0].toLowerCase();return'<label class="cb"><input type="checkbox" data-a="comp" data-c="'+esc(l)+'"'+(c[l]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join(''):'')+'</div>'+extraHTML(r)}
 
 function lastWhere(s,w){for(let j=w-1;j>=0;j--){const g=gn(nk(s.subject,s.cls,j));if(g.where)return'<div class="pl"><span class="mut">Önceki Not ('+(W[j].n?W[j].n+'. hafta':fs(W[j].s))+'):</span><br>'+esc(g.where)+'</div>'}return''}
 
@@ -383,9 +389,9 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='file')
 async function importFiles(files){const msg=[];
  for(const f of files){try{const j=JSON.parse(await f.text());
   if(j&&j.app==='dersim3'){if(!confirm(f.name+' tam bir yedek. Mevcut tüm veriler bununla değiştirilsin mi?')){msg.push(f.name+': iptal edildi');continue}
-   delete j.app;S=Object.assign(defaults(),j);S.rules.skip=S.rules.skip.filter(x=>x[0]!=='2026-11-16');W=weeks();if(!W.length){S.rules=defRules();W=weeks()}ui.week=Math.min(ui.week,W.length-1);msg.push(f.name+': yedek geri yüklendi');continue}
+   delete j.app;S=Object.assign(defaults(),fixRules(j));W=weeks();if(!W.length){S.rules=defRules();W=weeks()}ui.week=Math.min(ui.week,W.length-1);msg.push(f.name+': yedek geri yüklendi');continue}
   const ks=Object.keys(j).filter(k=>j[k]&&Array.isArray(j[k].units));if(!ks.length)throw new Error('“units” listesi içeren ders bulunamadı');
-  ks.forEach(k=>{const u=j[k].units.filter(x=>x&&typeof x==='object');S.subjects[k]={name:j[k].name||k,units:u.map(x=>({unit:x.unit||'',content:x.content||'',keywords:x.keywords||'',outcomes:x.outcomes||''}))};msg.push(f.name+': “'+k+'” yüklendi ('+u.length+' hafta satırı)')})
+  ks.forEach(k=>{const u=j[k].units.filter(x=>x&&typeof x==='object');S.subjects[k]={name:j[k].name||k,units:u.map(x=>{const o={};for(const f in x)if(typeof x[f]==='string'||typeof x[f]==='number')o[f]=String(x[f]);return Object.assign({unit:'',content:'',keywords:'',outcomes:''},o)})};msg.push(f.name+': “'+k+'” yüklendi ('+u.length+' hafta satırı)')})
  }catch(e){msg.push(f.name+': HATA – '+e.message)}}
  save();ui.msg=msg;render()}
 render();
