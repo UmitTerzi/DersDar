@@ -6,37 +6,37 @@
 <title>DersDar – Haftalık Ders ve Kazanım Takibi</title>
 <style>
 :root {
-  --bg: #f4f6f9;
-  --card: #ffffff;
-  --tx: #1c2536;
-  --mut: #68778d;
-  --bd: #e2e8f0;
-  --acc: #2563eb;
-  --on: #ffffff;
-  --acc2: #eff6ff;
-  --ok: #16a34a;
-  --warn: #d97706;
-  --bad: #dc2626;
-  --radius: 12px;
-  --nav-h: 62px;
-  color-scheme: light;
+ --bg: #f4f6f9;
+ --card: #ffffff;
+ --tx: #1c2536;
+ --mut: #68778d;
+ --bd: #e2e8f0;
+ --acc: #1d4ed8;
+ --on: #ffffff;
+ --acc2: #eff6ff;
+ --ok: #16a34a;
+ --warn: #d97706;
+ --bad: #dc2626;
+ --radius: 12px;
+ --nav-h: 62px;
+ color-scheme: light;
 }
 
 @media(prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --tx: #f8fafc;
-    --mut: #94a3b8;
-    --bd: #334155;
-    --acc: #3b82f6;
-    --on: #ffffff;
-    --acc2: #1e3a8a;
-    --ok: #22c55e;
-    --warn: #f59e0b;
-    --bad: #ef4444;
-    color-scheme: dark;
-  }
+ :root {
+ --bg: #0f172a;
+ --card: #1e293b;
+ --tx: #f8fafc;
+ --mut: #94a3b8;
+ --bd: #334155;
+ --acc: #3b82f6;
+ --on: #ffffff;
+ --acc2: #1e3a8a;
+ --ok: #22c55e;
+ --warn: #f59e0b;
+ --bad: #ef4444;
+ color-scheme: dark;
+ }
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,8 +45,10 @@ body { margin: 0; padding-bottom: calc(var(--nav-h) + 16px); background: var(--b
 /* Header & Navigation */
 header { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--bd); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 header h1 { font-size: 18px; margin: 0; font-weight: 700; color: var(--acc); display: flex; align-items: center; gap: 8px; }
-.bell-badge { font-size: 12px; padding: 3px 8px; border-radius: 99px; background: var(--acc2); color: var(--acc); font-weight: 600; border: 1px solid var(--bd); cursor: pointer; }
+.header-actions { display: flex; align-items: center; gap: 6px; }
+.bell-badge { font-size: 12px; padding: 4px 9px; border-radius: 99px; background: var(--acc2); color: var(--acc); font-weight: 600; border: 1px solid var(--bd); cursor: pointer; }
 .bell-badge.off { background: var(--bg); color: var(--mut); }
+.install-pill { font-size: 12px; padding: 4px 10px; border-radius: 99px; background: var(--acc); color: var(--on); font-weight: 600; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 30px; }
 
 .desktop-nav { display: flex; gap: 6px; }
 .mobile-nav { position: fixed; bottom: 0; left: 0; right: 0; height: calc(var(--nav-h) + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--bd); display: flex; z-index: 20; padding-bottom: env(safe-area-inset-bottom); }
@@ -55,9 +57,9 @@ header h1 { font-size: 18px; margin: 0; font-weight: 700; color: var(--acc); dis
 .mobile-nav button.on::before { content: ''; position: absolute; top: 0; left: 20%; right: 20%; height: 3px; background: var(--acc); border-radius: 0 0 3px 3px; }
 .mobile-nav button svg { width: 20px; height: 20px; fill: currentColor; }
 
-button, .btn { background: var(--card); border: 1px solid var(--bd); border-radius: var(--radius); padding: 8px 14px; cursor: pointer; font: inherit; color: inherit; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; transition: all 0.15s ease; }
-button:active { transform: scale(0.98); }
-button.on:not(.mobile-nav button), button.pri { background: var(--acc); border-color: var(--acc); color: var(--on); font-weight: 600; }
+button, .btn { background: var(--card); border: 1px solid var(--bd); border-radius: var(--radius); padding: 8px 14px; cursor: pointer; font: inherit; color: inherit; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; transition: all 0.15s ease; text-decoration: none; }
+button:active, .btn:active { transform: scale(0.98); }
+button.on:not(.mobile-nav button), button.pri, .btn.pri { background: var(--acc); border-color: var(--acc); color: var(--on); font-weight: 600; }
 button:disabled { opacity: .4; cursor: default; transform: none; }
 
 main { max-width: 1080px; margin: 0 auto; padding: 12px; }
@@ -65,6 +67,29 @@ main { max-width: 1080px; margin: 0 auto; padding: 12px; }
 h3 { margin: 0 0 10px; font-size: 16px; }
 .mut { color: var(--mut); font-size: 13px; }
 .warn { color: var(--warn); }
+
+/* Install Banner */
+.install-banner { background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 100%); color: #fff; border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.install-banner .ib-txt { flex: 1; min-width: 210px; }
+.install-banner .ib-txt b { display: block; font-size: 14px; }
+.install-banner .ib-txt small { font-size: 12px; opacity: 0.92; }
+.install-banner .ib-btns { display: flex; gap: 6px; align-items: center; }
+.install-banner button { background: #fff; color: #1d4ed8; border: none; font-weight: 700; min-height: 36px; padding: 6px 12px; font-size: 13px; }
+.install-banner button.ghost { background: rgba(255,255,255,0.18); color: #fff; font-weight: 500; }
+
+/* Onboarding & Drive Pack Cards */
+.onboard-card { border-left: 4px solid var(--acc); }
+.step-list { margin: 8px 0 12px; padding-left: 18px; font-size: 13.5px; }
+.step-list li { margin-bottom: 6px; }
+.pack-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin-top: 10px; }
+.pack-item { background: var(--bg); border: 1px solid var(--bd); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pack-item b { display: block; font-size: 13.5px; line-height: 1.3; }
+.pack-item small { color: var(--mut); font-size: 11.5px; }
+.pack-item .btn { min-height: 34px; padding: 5px 10px; font-size: 12.5px; flex-shrink: 0; }
+.pack-filter { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.pack-filter button { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 99px; }
+.drop-zone { border: 2px dashed var(--bd); border-radius: 10px; padding: 14px; text-align: center; background: var(--bg); transition: border-color 0.15s, background 0.15s; margin-bottom: 10px; }
+.drop-zone.over { border-color: var(--acc); background: var(--acc2); }
 
 /* Control Bar */
 .bar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
@@ -132,47 +157,54 @@ label.cb input[type=checkbox] { width: 18px; height: 18px; margin: 0; }
 /* Responsive Dialog (Bottom Sheet on Mobile) */
 dialog { border: none; border-radius: 16px; background: var(--card); color: var(--tx); width: min(600px, 100vw); padding: 16px; box-shadow: 0 -4px 20px rgba(0,0,0,0.15); margin: auto; }
 @media(max-width: 600px) {
-  dialog { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin: auto 0 0 0; width: 100vw; max-height: 85vh; overflow-y: auto; }
-  .desktop-nav { display: none; }
+ dialog { border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin: auto 0 0 0; width: 100vw; max-height: 85vh; overflow-y: auto; }
+ .desktop-nav { display: none; }
 }
 @media(min-width: 601px) {
-  .mobile-nav { display: none; }
-  body { padding-bottom: 0; }
-  .day-tabs, .schedule-mobile { display: none; }
+ .mobile-nav { display: none; }
+ body { padding-bottom: 0; }
+ .day-tabs, .schedule-mobile { display: none; }
 }
 @media(max-width: 600px) {
-  .schedule-desktop { display: none; }
+ .schedule-desktop { display: none; }
 }
 
 dialog::backdrop { background: rgba(0,0,0,0.5); backdrop-filter: blur(2px); }
 #toast { position: fixed; bottom: calc(var(--nav-h) + 12px); left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 20px; border-radius: 99px; display: none; z-index: 30; font-size: 13px; border: 1px solid var(--bd); }
 .row.abs{background:var(--acc2);border-left:4px solid var(--bad);padding-left:8px}.row[data-a]{cursor:pointer;min-height:44px}.row.abs b{color:var(--bad)}
-@media print{:root{--bg:#fff;--card:#fff;--tx:#000;--mut:#444;--bd:#999;--acc2:#eef2fb}header,.mobile-nav,.day-tabs,.schedule-mobile,.add-btn,.add-hour-btn,.bar button,#toast{display:none!important}.schedule-desktop{display:block!important}body{background:#fff;padding:0}}
+@media print{:root{--bg:#fff;--card:#fff;--tx:#000;--mut:#444;--bd:#999;--acc2:#eef2fb}header,.mobile-nav,.day-tabs,.schedule-mobile,.add-btn,.add-hour-btn,.bar button,#toast,.install-banner{display:none!important}.schedule-desktop{display:block!important}body{background:#fff;padding:0}}
 </style>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f5bd0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DersDar"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1d4ed8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DersDar"><link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 
 <header>
-  <h1>DersDar <span id="bellBadge" class="bell-badge off" data-a="testBell" title="Sesli uyarı durumu (Test için dokunun)">🔕 Kapalı</span></h1>
-  <div class="desktop-nav">
-    <button data-a="view" data-v="week">Haftalık Program</button>
-    <button data-a="view" data-v="track">Sınıf Takibi</button>
-    <button data-a="view" data-v="plan">Müfredat</button>
-    <button data-a="view" data-v="cls">Sınıflar</button>
-    <button data-a="view" data-v="data">Veri ve Ayarlar</button>
-    <button data-a="print">Yazdır</button>
-  </div>
+ <h1>
+   <img src="icon-192.png" alt="" width="24" height="24" style="border-radius:6px" onerror="this.style.display='none'">
+   DersDar
+   <span id="bellBadge" class="bell-badge off" data-a="testBell" title="Sesli uyarı durumu (Test için dokunun)">🔕 Kapalı</span>
+ </h1>
+ <div class="header-actions">
+   <button id="hdrInstallBtn" class="install-pill" data-a="installApp" title="Cihaza uygulama olarak kur">📲 Yükle</button>
+   <div class="desktop-nav">
+     <button data-a="view" data-v="week">Haftalık Program</button>
+     <button data-a="view" data-v="track">Sınıf Takibi</button>
+     <button data-a="view" data-v="plan">Müfredat</button>
+     <button data-a="view" data-v="cls">Sınıflar</button>
+     <button data-a="view" data-v="data">Veri ve Ayarlar</button>
+     <button data-a="print">Yazdır</button>
+   </div>
+ </div>
 </header>
 
 <main id="app"></main>
 
 <nav class="mobile-nav">
-  <button data-a="view" data-v="week"><svg viewBox="0 0 24 24"><path d="M19 4h-1V3c0-.55-.45-1-1-1s-1 .45-1 1v1H9V3c0-.55-.45-1-1-1s-1 .45-1 1v1H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H6V9h13v11z"/></svg>Program</button>
-  <button data-a="view" data-v="track"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Takip</button>
-  <button data-a="view" data-v="plan"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>Müfredat</button>
-  <button data-a="view" data-v="cls"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Sınıflar</button>
-  <button data-a="view" data-v="data"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>Ayarlar</button>
+ <button data-a="view" data-v="week"><svg viewBox="0 0 24 24"><path d="M19 4h-1V3c0-.55-.45-1-1-1s-1 .45-1 1v1H9V3c0-.55-.45-1-1-1s-1 .45-1 1v1H6c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H6V9h13v11z"/></svg>Program</button>
+ <button data-a="view" data-v="track"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>Takip</button>
+ <button data-a="view" data-v="plan"><svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>Müfredat</button>
+ <button data-a="view" data-v="cls"><svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>Sınıflar</button>
+ <button data-a="view" data-v="data"><svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>Ayarlar</button>
 </nav>
 
 <dialog id="dlg"></dialog>
@@ -184,62 +216,90 @@ DAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],
 SHORT_DAYS=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'],
 ST={done:'✓ İşlendi',part:'◐ Kısmen',none:'✗ İşlenmedi'};
 
+/* Google Drive Kazanım Arşivi (Yöntem A – Tek Tıkla İndir) */
+const DRIVE_FOLDER_URL='https://drive.google.com/drive/folders/1iHckSgg1fYWJyW01Qy2IhN-QA3MNl0sB?usp=drive_link';
+const DRIVE_PACKS=[
+ {id:'1zoUnNY6vkZkWjYPXkWo-DmYd4356X9Kc',cat:'dkab',title:'DKAB Tüm Sınıflar (4–12. Sınıf Paket)',meta:'Tek dosyada tüm DKAB kademeleri · 531 KB'},
+ {id:'1aKdwuVa-X9ZKuGXr-DzmuTmJZb7rqlQB',cat:'dkab',title:'4. Sınıf Din Kültürü ve Ahlak Bilgisi',meta:'2026–2027 Yıllık Plan · 37 KB'},
+ {id:'1SLEE_LPV-uUoyvzcbITUElTMKbz0x8Is',cat:'dkab',title:'5. Sınıf Din Kültürü ve Ahlak Bilgisi (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 68 KB'},
+ {id:'1lcvc29ge5GtYfLy0fnFq0n9OKp75cWt8',cat:'dkab',title:'6. Sınıf Din Kültürü ve Ahlak Bilgisi (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 73 KB'},
+ {id:'1mgEtfbRYlGOqS0WWGZLEDZGFKaSRWZa1',cat:'dkab',title:'7. Sınıf Din Kültürü ve Ahlak Bilgisi (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 73 KB'},
+ {id:'1rw3OaFVa1H2Qa-a_b2WxxUYYrgpbJ6TF',cat:'dkab',title:'8. Sınıf Din Kültürü ve Ahlak Bilgisi',meta:'2026–2027 Yıllık Plan · 35 KB'},
+ {id:'1GlnDSjtuYst8JtbzbVb6RxjgogoFTveU',cat:'dkab',title:'9. Sınıf Din Kültürü ve Ahlak Bilgisi (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 68 KB'},
+ {id:'1yPhp7ZzV_fX_KwZyzClsO8uK1P7qj4SU',cat:'dkab',title:'10. Sınıf Din Kültürü ve Ahlak Bilgisi (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 72 KB'},
+ {id:'12J6GlHbCgJIcWBlTDwdNGA3fxGk-JIpP',cat:'dkab',title:'11. Sınıf Din Kültürü ve Ahlak Bilgisi (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 68 KB'},
+ {id:'1TndkY2ltjUOWTKBrPushFUb15JbrndQN',cat:'dkab',title:'12. Sınıf Din Kültürü ve Ahlak Bilgisi',meta:'2026–2027 Yıllık Plan · 39 KB'},
+ {id:'14xGTDCnlkQdEQduJHLG0F1g5ybsO00ry',cat:'ph',title:'5. Sınıf Peygamberimizin Hayatı (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 195 KB'},
+ {id:'1hxHnB2H_R0bU3oFErKH6KvvrfXfnimjC',cat:'ph',title:'6. Sınıf Peygamberimizin Hayatı (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 183 KB'},
+ {id:'1-BwJd1tH6g7vwjzqzVzi-6sejr32r55r',cat:'ph',title:'7. Sınıf Peygamberimizin Hayatı (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 169 KB'},
+ {id:'14JI6STS0c_mzCYjOS7d1yuDgQPpseHgx',cat:'ph',title:'8. Sınıf Peygamberimizin Hayatı (Klasik)',meta:'2026–2027 Yıllık Plan · 125 KB'},
+ {id:'1tarWdtEa03_HBf9dVpPWM1g4QsZUCG7i',cat:'ph',title:'9. Sınıf Peygamberimizin Hayatı (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 227 KB'},
+ {id:'1RbztVTYfu536mwfPUlagVE1UnDpJUoQx',cat:'ph',title:'10. Sınıf Peygamberimizin Hayatı (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 231 KB'},
+ {id:'1RtQDlyQlNDrSjsqoLGqNEYGFucvk7GoA',cat:'ph',title:'11. Sınıf Peygamberimizin Hayatı (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 236 KB'},
+ {id:'1jNGhZKqMbAdWAkrWvFgyQ7KBwuOH36zD',cat:'ph',title:'12. Sınıf Peygamberimizin Hayatı (Klasik)',meta:'2026–2027 Yıllık Plan · 91 KB'},
+ {id:'1kw1XL8K-OpINjAY7RcIia0A7wLIcF5ER',cat:'tdb',title:'Temel Dinî Bilgiler – Ortaokul 1. Düzey (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 52 KB'},
+ {id:'1pcD46HvGLz85wuJK_W_xvFofh-hzKtRy',cat:'tdb',title:'Temel Dinî Bilgiler – Ortaokul 2. Düzey',meta:'2026–2027 Yıllık Plan · 35 KB'},
+ {id:'1MUlvM8B2nA96JuZ_6OmxlgDFxzgTa-_h',cat:'tdb',title:'Temel Dinî Bilgiler – Ortaöğretim 1. Düzey (TYMM)',meta:'Türkiye Yüzyılı Maarif Modeli · 45 KB'},
+ {id:'1gkP3MgwynwbycvC7uyM2qYt1zzrYbME5',cat:'tdb',title:'Temel Dinî Bilgiler – Ortaöğretim 2. Düzey',meta:'2026–2027 Yıllık Plan · 35 KB'}
+];
+const driveDlUrl=id=>'https://drive.google.com/uc?export=download&id='+id;
+
 const $=s=>document.querySelector(s), uid=()=>Math.random().toString(36).slice(2,9),
 esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
 pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)}, ad=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},
 f2=n=>String(n).padStart(2,'0'), fs=d=>f2(d.getDate())+'.'+f2(d.getMonth()+1), fd=d=>fs(d)+'.'+d.getFullYear(), iso=d=>d.getFullYear()+'-'+f2(d.getMonth()+1)+'-'+f2(d.getDate());
 
 const defTimes=()=>({
-  normal:[
-    ['08:30','09:10'],['09:25','10:05'],['10:15','10:55'],['11:05','11:45'],
-    ['11:50','12:30'],['13:10','13:50'],['14:00','14:40'],['14:50','15:30'],
-    ['15:40','16:20'],['16:30','17:10'],['17:20','18:00']
-  ],
-  friday:[
-    ['08:25','09:05'],['09:15','09:55'],['10:05','10:45'],['10:50','11:30'],
-    ['11:35','12:15'],['12:20','13:00'],['14:00','14:40'],['14:50','15:30'],
-    ['15:40','16:20'],['16:30','17:10'],['17:20','18:00']
-  ],
-  fridayDays:[4],
-  normalLunchAfter:5,
-  fridayLunchAfter:6
+ normal:[
+ ['08:30','09:10'],['09:25','10:05'],['10:15','10:55'],['11:05','11:45'],
+ ['11:50','12:30'],['13:10','13:50'],['14:00','14:40'],['14:50','15:30'],
+ ['15:40','16:20'],['16:30','17:10'],['17:20','18:00']
+ ],
+ friday:[
+ ['08:25','09:05'],['09:15','09:55'],['10:05','10:45'],['10:50','11:30'],
+ ['11:35','12:15'],['12:20','13:00'],['14:00','14:40'],['14:50','15:30'],
+ ['15:40','16:20'],['16:30','17:10'],['17:20','18:00']
+ ],
+ fridayDays:[4],
+ normalLunchAfter:5,
+ fridayLunchAfter:6
 });
 
 const defRules=()=>({
-  start:'2026-09-14',
-  end:'2027-06-25',
-  skip:[['2026-11-16','2026-11-20'],['2027-01-25','2027-02-05'],['2027-03-08','2027-03-12']],
-  labels:[['2026-11-16','2026-11-20','Ara tatil'],['2027-01-25','2027-02-05','Yarıyıl tatili'],['2027-03-08','2027-03-12','Ara tatil']]
+ start:'2026-09-14',
+ end:'2027-06-25',
+ skip:[['2026-11-16','2026-11-20'],['2027-01-25','2027-02-05'],['2027-03-08','2027-03-12']],
+ labels:[['2026-11-16','2026-11-20','Ara tatil'],['2027-01-25','2027-02-05','Yarıyıl tatili'],['2027-03-08','2027-03-12','Ara tatil']]
 });
 
 const defaults=()=>({
-  settings:{school:'',teacher:'',principal:'',colleagues:'',showSat:false,showSun:false,bell:false},
-  times:defTimes(),
-  maxHours:11,
-  classes:{},att:{},subjects:{},schedule:[],notes:{},rules:defRules(),rulesV:3
+ settings:{school:'',teacher:'',principal:'',colleagues:'',showSat:false,showSun:false,bell:false,hideInstallBanner:false},
+ times:defTimes(),
+ maxHours:11,
+ classes:{},att:{},subjects:{},schedule:[],notes:{},rules:defRules(),rulesV:3
 });
 
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3500)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Kayıt yapılamadı: Depolama alanı dolu.')}}
 
 function fixRules(d){
-  d.rules=d.rules||defRules();d.rules.skip=d.rules.skip||[];d.rules.labels=d.rules.labels||[];
-  if(!d.rules.skip.some(x=>x[0]==='2026-11-16'))d.rules.skip.unshift(['2026-11-16','2026-11-20']);
-  if(!d.rules.labels.some(x=>x[0]==='2026-11-16'))d.rules.labels.unshift(['2026-11-16','2026-11-20','Ara tatil']);
-  d.settings=Object.assign({school:'',teacher:'',principal:'',colleagues:'',showSat:false,showSun:false,bell:false},d.settings||{});
-  d.times=Object.assign(defTimes(),d.times||{});
-  if(!Array.isArray(d.times.fridayDays))d.times.fridayDays=[4];
-  if(!d.rulesV||d.rulesV<3){d.maxHours=Math.max(d.maxHours||11,11);d.rulesV=3;}
-  return d;
+ d.rules=d.rules||defRules();d.rules.skip=d.rules.skip||[];d.rules.labels=d.rules.labels||[];
+ if(!d.rules.skip.some(x=>x[0]==='2026-11-16'))d.rules.skip.unshift(['2026-11-16','2026-11-20']);
+ if(!d.rules.labels.some(x=>x[0]==='2026-11-16'))d.rules.labels.unshift(['2026-11-16','2026-11-20','Ara tatil']);
+ d.settings=Object.assign({school:'',teacher:'',principal:'',colleagues:'',showSat:false,showSun:false,bell:false,hideInstallBanner:false},d.settings||{});
+ d.times=Object.assign(defTimes(),d.times||{});
+ if(!Array.isArray(d.times.fridayDays))d.times.fridayDays=[4];
+ if(!d.rulesV||d.rulesV<3){d.maxHours=Math.max(d.maxHours||11,11);d.rulesV=3;}
+ return d;
 }
 
 function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.subjects)return Object.assign(defaults(),fixRules(d))}catch(e){}return defaults()}
 
 function activeDays(){
-  const a=[0,1,2,3,4];
-  if(S.settings.showSat)a.push(5);
-  if(S.settings.showSun)a.push(6);
-  return a;
+ const a=[0,1,2,3,4];
+ if(S.settings.showSat)a.push(5);
+ if(S.settings.showSun)a.push(6);
+ return a;
 }
 
 function weeks(){const r=S.rules,o=[],e=pd(r.end);let d=pd(r.start),n=0;
@@ -250,12 +310,52 @@ function curWeek(){const t=new Date();t.setHours(0,0,0,0);const i=W.findIndex(w=
 function defaultDay(){const g=(new Date().getDay()+6)%7;const adys=activeDays();return adys.includes(g)?g:0;}
 
 function viewFromHash(){
-  const h=(location.hash||'').replace('#','').toLowerCase();
-  const map={program:'week',week:'week',yoklama:'track',track:'track',mufredat:'plan',plan:'plan',siniflar:'cls',cls:'cls',ayarlar:'data',data:'data'};
-  return map[h]||'week';
+ const h=(location.hash||'').replace('#','').toLowerCase();
+ const map={program:'week',week:'week',yoklama:'track',track:'track',mufredat:'plan',plan:'plan',siniflar:'cls',cls:'cls',ayarlar:'data',data:'data'};
+ return map[h]||'week';
 }
 
-let ui={view:viewFromHash(),week:curWeek(),day:defaultDay(),subj:null,msg:null,dlg:null,schedTab:'normal'};
+let ui={view:viewFromHash(),week:curWeek(),day:defaultDay(),subj:null,msg:null,dlg:null,schedTab:'normal',packCat:'all'};
+
+/* PWA Kurulum (beforeinstallprompt + Platform Rehberi) */
+let deferredInstallPrompt=null;
+function isStandaloneApp(){
+ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+}
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();
+ deferredInstallPrompt=e;
+ updateInstallUI();
+});
+window.addEventListener('appinstalled',()=>{
+ deferredInstallPrompt=null;
+ S.settings.hideInstallBanner=true;
+ save();
+ updateInstallUI();
+ toast('DersDar cihazınıza uygulama olarak kuruldu!');
+});
+function updateInstallUI(){
+ const btn=$('#hdrInstallBtn');
+ if(!btn)return;
+ if(isStandaloneApp()){
+   btn.style.display='none';
+ }else{
+   btn.style.display='inline-flex';
+   btn.textContent=deferredInstallPrompt?'📲 Uygulamayı Kur':'📲 Ana Ekrana Ekle';
+ }
+}
+async function triggerInstall(){
+ if(deferredInstallPrompt){
+   deferredInstallPrompt.prompt();
+   const res=await deferredInstallPrompt.userChoice;
+   if(res&&res.outcome==='accepted'){
+     deferredInstallPrompt=null;
+     updateInstallUI();
+   }
+ }else{
+   openDlg({type:'installGuide'});
+ }
+}
 
 const slot=id=>S.schedule.find(x=>x.id===id), nk=(sub,cls,w)=>sub+'|'+cls+'|'+iso(W[w].s), gn=k=>S.notes[k]||{},
 setN=(k,p)=>{S.notes[k]=Object.assign({},S.notes[k],p);save()},
@@ -267,64 +367,64 @@ absList=(c,id)=>Object.entries(S.att).filter(([k,v])=>k.startsWith(c+'|')&&v.inc
 
 function isSpecialDay(d){return (S.times.fridayDays||[4]).includes(d);}
 function getSlotTime(d, hr){
-  const list=isSpecialDay(d)?S.times.friday:S.times.normal;
-  return list[hr-1]||['',''];
+ const list=isSpecialDay(d)?S.times.friday:S.times.normal;
+ return list[hr-1]||['',''];
 }
 function getMaxHourCount() {
-  let max = Math.max(S.maxHours || 11, S.times.normal.length, S.times.friday.length);
-  S.schedule.forEach(x => { if(x.hour > max) max = x.hour; });
-  return max;
+ let max = Math.max(S.maxHours || 11, S.times.normal.length, S.times.friday.length);
+ S.schedule.forEach(x => { if(x.hour > max) max = x.hour; });
+ return max;
 }
 
 /* Sesli Uyarı (Web Audio API) */
 let audioCtx=null, lastChimeKey='';
 function unlockAudio(){
-  try{
-    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==='suspended')audioCtx.resume();
-  }catch(e){}
+ try{
+ if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ }catch(e){}
 }
 function playChime(type){
-  try{
-    unlockAudio();
-    if(!audioCtx)return;
-    const now=audioCtx.currentTime;
-    const notes=type==='start'?[587.33,880]:[880,587.33];
-    notes.forEach((freq,idx)=>{
-      const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
-      osc.type='sine';
-      osc.frequency.setValueAtTime(freq,now+idx*0.22);
-      gain.gain.setValueAtTime(0.001,now+idx*0.22);
-      gain.gain.exponentialRampToValueAtTime(0.28,now+idx*0.22+0.03);
-      gain.gain.exponentialRampToValueAtTime(0.001,now+idx*0.22+0.45);
-      osc.connect(gain);gain.connect(audioCtx.destination);
-      osc.start(now+idx*0.22);osc.stop(now+idx*0.22+0.48);
-    });
-  }catch(e){}
+ try{
+ unlockAudio();
+ if(!audioCtx)return;
+ const now=audioCtx.currentTime;
+ const notes=type==='start'?[587.33,880]:[880,587.33];
+ notes.forEach((freq,idx)=>{
+ const osc=audioCtx.createOscillator(), gain=audioCtx.createGain();
+ osc.type='sine';
+ osc.frequency.setValueAtTime(freq,now+idx*0.22);
+ gain.gain.setValueAtTime(0.001,now+idx*0.22);
+ gain.gain.exponentialRampToValueAtTime(0.28,now+idx*0.22+0.03);
+ gain.gain.exponentialRampToValueAtTime(0.001,now+idx*0.22+0.45);
+ osc.connect(gain);gain.connect(audioCtx.destination);
+ osc.start(now+idx*0.22);osc.stop(now+idx*0.22+0.48);
+ });
+ }catch(e){}
 }
 function updateBellBadge(){
-  const b=$('#bellBadge');if(!b)return;
-  if(S.settings.bell){b.textContent='🔔 Zil Açık';b.classList.remove('off');}
-  else{b.textContent='🔕 Kapalı';b.classList.add('off');}
+ const b=$('#bellBadge');if(!b)return;
+ if(S.settings.bell){b.textContent='🔔 Zil Açık';b.classList.remove('off');}
+ else{b.textContent='🔕 Kapalı';b.classList.add('off');}
 }
 setInterval(()=>{
-  if(!S.settings.bell)return;
-  const now=new Date(), day=(now.getDay()+6)%7;
-  if(!activeDays().includes(day))return;
-  const hhmm=f2(now.getHours())+':'+f2(now.getMinutes());
-  const dateStr=iso(now);
-  const list=isSpecialDay(day)?S.times.friday:S.times.normal;
-  list.forEach((pair,idx)=>{
-    if(!pair)return;
-    if(pair[0]===hhmm){
-      const k=dateStr+'|'+idx+'|start';
-      if(lastChimeKey!==k){lastChimeKey=k;playChime('start');toast((idx+1)+'. ders başladı ('+hhmm+')');}
-    }
-    if(pair[1]===hhmm){
-      const k=dateStr+'|'+idx+'|end';
-      if(lastChimeKey!==k){lastChimeKey=k;playChime('end');toast((idx+1)+'. ders bitti ('+hhmm+')');}
-    }
-  });
+ if(!S.settings.bell)return;
+ const now=new Date(), day=(now.getDay()+6)%7;
+ if(!activeDays().includes(day))return;
+ const hhmm=f2(now.getHours())+':'+f2(now.getMinutes());
+ const dateStr=iso(now);
+ const list=isSpecialDay(day)?S.times.friday:S.times.normal;
+ list.forEach((pair,idx)=>{
+ if(!pair)return;
+ if(pair[0]===hhmm){
+ const k=dateStr+'|'+idx+'|start';
+ if(lastChimeKey!==k){lastChimeKey=k;playChime('start');toast((idx+1)+'. ders başladı ('+hhmm+')');}
+ }
+ if(pair[1]===hhmm){
+ const k=dateStr+'|'+idx+'|end';
+ if(lastChimeKey!==k){lastChimeKey=k;playChime('end');toast((idx+1)+'. ders bitti ('+hhmm+')');}
+ }
+ });
 },5000);
 ['touchstart','click'].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true}));
 
@@ -363,8 +463,21 @@ function formHTML(o){const s=o.id?slot(o.id):{},ks=Object.keys(S.subjects);
  '<label>Derslik / Yer<input id="fr" list="rm" value="'+esc(s.room)+'" placeholder="Örn: 101"></label><datalist id="rm">'+u('room')+'</datalist>'+
  '<div class="bar" style="margin-top:16px"><button data-a="closeDlg">İptal</button><button class="pri" data-a="saveLesson">Kaydet</button></div>'}
 
+function installGuideHTML(){
+ const ua=navigator.userAgent||'';
+ const isIOS=/iPad|iPhone|iPod/.test(ua);
+ const isAndroid=/Android/i.test(ua);
+ const isHTTP=location.protocol==='http:'||location.protocol==='https:';
+ return '<div class="bar"><div class="t" style="text-align:left"><h3 style="margin:0">📲 DersDar Uygulama Kurulumu</h3><span class="mut">İnternetsiz kullanım ve ana ekran kısayolu</span></div><button data-a="closeDlg">✕</button></div>'+
+ (!isHTTP?'<div class="pl"><b class="warn">Not:</b> Şu an dosyayı yerel klasörden (<code>file://</code>) açıyorsunuz. Tarayıcıların "Uygulama Olarak Yükle" özelliğinin aktif olması için uygulamanın bir web adresinden (GitHub Pages, Google Sites vb.) açılması gerekir; ancak yerel dosyada da tüm verileriniz tarayıcı hafızasında güvenle saklanır.</div>':'')+
+ '<div class="pl"><b>📱 Android (Chrome / Brave / Edge):</b><ol class="step-list"><li>Sağ üst köşedeki <b>⋮ (Üç nokta)</b> menüsüne dokunun.</li><li><b>"Uygulamayı yükle"</b> veya <b>"Ana ekrana ekle"</b> seçeneğine basın.</li><li>Onayladığınızda DersDar telefonunuza uygulama ikonuyla eklenir ve internetsiz çalışır.</li></ol></div>'+
+ '<div class="pl"><b>🍎 iPhone / iPad (Safari):</b><ol class="step-list"><li>Alt menüdeki <b>Paylaş (Yukarı ok)</b> simgesine dokunun.</li><li>Listeyi aşağı kaydırıp <b>"Ana Ekrana Ekle"</b> seçeneğine dokunun.</li><li>Sağ üstten <b>"Ekle"</b> diyerek kurulumu tamamlayın.</li></ol></div>'+
+ '<div class="pl"><b>💻 Bilgisayar (Chrome / Brave / Edge):</b><ol class="step-list"><li>Adres çubuğunun sağ tarafındaki <b>Bilgisayar/İndir (Yükle)</b> simgesine veya sağ üst <b>⋮ → Yayınla, kaydet ve paylaş → Uygulamayı yükle</b> menüsüne tıklayın.</li><li>Masaüstünüze kısayol oluşturulur ve tam ekran pencere olarak açılır.</li></ol></div>'+
+ '<div class="bar" style="margin-top:12px"><button class="pri" style="width:100%" data-a="closeDlg">Anladım</button></div>';
+}
+
 const dlg=$('#dlg');
-function paintDlg(){const o=ui.dlg,y=dlg.scrollTop;if(o.type==='lesson'){const s=slot(o.id);if(!s)return dlg.close();dlg.innerHTML=lessonHTML(s)}else{const f=({att:attHTML,cls:clsHTML,stu:stuHTML})[o.type];dlg.innerHTML=f?f(o):formHTML(o)}dlg.scrollTop=y}
+function paintDlg(){const o=ui.dlg,y=dlg.scrollTop;if(o.type==='lesson'){const s=slot(o.id);if(!s)return dlg.close();dlg.innerHTML=lessonHTML(s)}else{const f=({att:attHTML,cls:clsHTML,stu:stuHTML,installGuide:installGuideHTML})[o.type];dlg.innerHTML=f?f(o):formHTML(o)}dlg.scrollTop=y}
 function openDlg(o){ui.dlg=o;paintDlg();if(!dlg.open)dlg.showModal()}
 dlg.addEventListener('close',()=>{ui.dlg=null;render()});
 
@@ -378,54 +491,101 @@ function vCls(){const cs=clsList();if(!cs.length)return'<div class="card">Önce 
  return cs.map(c=>'<div class="card"><div class="bar" style="margin:0"><h3 class="t" style="margin:0">'+esc(c)+' <span class="mut">('+studs(c).length+' öğrenci)</span></h3><button data-a="cdlg" data-c="'+esc(c)+'">Listeyi düzenle</button></div>'+studs(c).map(t=>'<div class="row" data-a="stu" data-c="'+esc(c)+'" data-id="'+t.id+'"><span>'+(t.no?esc(t.no)+' · ':'')+esc(t.name)+(t.note?' 📝':'')+'</span><span class="mut">'+absList(c,t.id).length+' saat yok</span></div>').join('')+'</div>').join('')}
 function lessonCard(s,w){const n=gn(nk(s.subject,s.cls,w));return'<div class="lc '+(n.st||'')+'" data-a="open" data-id="'+s.id+'"><b>'+esc(sname(s.subject))+'</b><small>'+esc(s.cls)+(s.room?' · '+esc(s.room):'')+'</small>'+(n.st?' <small>('+ST[n.st][0]+')</small>':'')+(n.hw&&!n.hwDone?' 📝':'')+'</div>'}
 
+function installBannerHTML(){
+ if(isStandaloneApp() || S.settings.hideInstallBanner) return '';
+ return '<div class="install-banner">'+
+   '<div class="ib-txt"><b>📲 DersDar’ı Cihazınıza Kurun</b><small>Ana ekrana ekleyerek internet olmadan da tam ekran kullanabilirsiniz.</small></div>'+
+   '<div class="ib-btns">'+
+     '<button data-a="installApp">'+(deferredInstallPrompt?'Şimdi Yükle':'Nasıl Kurulur?')+'</button>'+
+     '<button class="ghost" data-a="dismissInstall" title="Gizle">✕</button>'+
+   '</div>'+
+ '</div>';
+}
+
+function driveArchiveHTML(){
+ const cat=ui.packCat||'all';
+ const filtered=DRIVE_PACKS.filter(p=>cat==='all'||p.cat===cat);
+ return '<div class="card">'+
+   '<div class="bar" style="margin-bottom:6px">'+
+     '<h3 class="t" style="text-align:left;margin:0">☁️ Hazır Kazanım Arşivi (Google Drive)</h3>'+
+     '<a class="btn" href="'+DRIVE_FOLDER_URL+'" target="_blank" rel="noopener">📂 Tüm Klasörü Aç</a>'+
+   '</div>'+
+   '<p class="mut" style="margin-top:0">İhtiyacınız olan dersin kazanım JSON dosyasını <b>İndir</b> düğmesiyle cihazınıza indirin, ardından yukarıdaki <b>Dosya Seç</b> alanından yükleyin.</p>'+
+   '<div class="pack-filter">'+
+     '<button class="'+(cat==='all'?'on':'')+'" data-a="packCat" data-cat="all">Tümü ('+DRIVE_PACKS.length+')</button>'+
+     '<button class="'+(cat==='dkab'?'on':'')+'" data-a="packCat" data-cat="dkab">Din Kültürü (4–12)</button>'+
+     '<button class="'+(cat==='ph'?'on':'')+'" data-a="packCat" data-cat="ph">Peygamberimizin Hayatı</button>'+
+     '<button class="'+(cat==='tdb'?'on':'')+'" data-a="packCat" data-cat="tdb">Temel Dinî Bilgiler</button>'+
+   '</div>'+
+   '<div class="pack-grid">'+
+     filtered.map(p=>'<div class="pack-item"><div><b>'+esc(p.title)+'</b><small>'+esc(p.meta)+'</small></div><a class="btn pri" href="'+driveDlUrl(p.id)+'" target="_blank" rel="noopener">⬇ İndir</a></div>').join('')+
+   '</div>'+
+ '</div>';
+}
+
 function vWeek(){
-  const w=ui.week,wk=W[w], totalHours = getMaxHourCount(), adys=activeDays();
-  if(!adys.includes(ui.day)) ui.day=adys[0];
-  const endSpan = Math.max(...adys);
-  let h='<div class="bar"><button data-a="prev"'+(w<1?' disabled':'')+'>◀</button><div class="t"><b>'+(wk.skip?'Tatil':wk.n+'. Hafta')+'</b><br><small class="mut">'+fd(wk.s)+' – '+fd(ad(wk.s,endSpan))+(wk.label?' ('+esc(wk.label)+')':'')+'</small></div><button data-a="next"'+(w>=W.length-1?' disabled':'')+'>▶</button><button data-a="today">Bugün</button></div>';
-  
-  if(!Object.keys(S.subjects).length) return h+'<div class="card">Başlamak için Ayarlar sekmesinden ders müfredat JSON dosyanızı yükleyin.</div>';
-  
-  // Mobil Sekme Görünümü
-  h += '<div class="day-tabs">';
-  adys.forEach(d => {
-    h += '<button class="'+(ui.day===d?'active':'')+'" data-a="setDay" data-d="'+d+'">'+SHORT_DAYS[d]+'</button>';
-  });
-  h += '</div>';
+ const w=ui.week,wk=W[w], totalHours = getMaxHourCount(), adys=activeDays();
+ if(!adys.includes(ui.day)) ui.day=adys[0];
+ const endSpan = Math.max(...adys);
+ let h = installBannerHTML();
+ h += '<div class="bar"><button data-a="prev"'+(w<1?' disabled':'')+'>◀</button><div class="t"><b>'+(wk.skip?'Tatil':wk.n+'. Hafta')+'</b><br><small class="mut">'+fd(wk.s)+' – '+fd(ad(wk.s,endSpan))+(wk.label?' ('+esc(wk.label)+')':'')+'</small></div><button data-a="next"'+(w>=W.length-1?' disabled':'')+'>▶</button><button data-a="today">Bugün</button></div>';
+ 
+ if(!Object.keys(S.subjects).length){
+   return h+'<div class="card onboard-card">'+
+     '<h3>👋 DersDar’a Hoş Geldiniz! (3 Adımda Hızlı Başlangıç)</h3>'+
+     '<p class="mut">Verileriniz yalnızca kendi cihazınızda saklanır; sunucuya gönderilmez.</p>'+
+     '<ol class="step-list">'+
+       '<li><b>Kazanım Dosyasını İndirin:</b> Aşağıdaki Google Drive arşivinden girdiğiniz dersin JSON dosyasını indirin (veya kendi hazır JSON dosyanızı hazırlayın).</li>'+
+       '<li><b>Uygulamaya Yükleyin:</b> <b>Veri ve Ayarlar</b> sekmesine geçip indirdiğiniz <code>.json</code> dosyasını seçin.</li>'+
+       '<li><b>Programınızı Oluşturun:</b> Haftalık çizelgedeki <b>+</b> kutucuklarına dokunarak derslerinizi yerleştirin.</li>'+
+     '</ol>'+
+     '<div class="bar" style="margin-bottom:0">'+
+       '<button class="pri" data-a="view" data-v="data">📂 Ayarlar ve Dosya Yüklemeye Git</button>'+
+       '<a class="btn" href="'+DRIVE_FOLDER_URL+'" target="_blank" rel="noopener">☁️ Drive Kazanım Klasörünü Aç</a>'+
+     '</div>'+
+   '</div>'+driveArchiveHTML();
+ }
+ 
+ // Mobil Sekme Görünümü
+ h += '<div class="day-tabs">';
+ adys.forEach(d => {
+ h += '<button class="'+(ui.day===d?'active':'')+'" data-a="setDay" data-d="'+d+'">'+SHORT_DAYS[d]+'</button>';
+ });
+ h += '</div>';
 
-  // Mobil Liste Görünümü
-  const lunchAfter = isSpecialDay(ui.day) ? Number(S.times.fridayLunchAfter||6) : Number(S.times.normalLunchAfter||5);
-  h += '<div class="schedule-mobile">';
-  for(let hr=1; hr<=totalHours; hr++){
-    const s = S.schedule.find(x => x.day === ui.day && x.hour === hr);
-    const tm = getSlotTime(ui.day, hr);
-    h += '<div class="slot-row"><div class="slot-time">'+hr+'<small>'+(tm[0]||'')+'</small><small>'+(tm[1]||'')+'</small></div><div class="slot-content">' + 
-         (s ? lessonCard(s, w) : '<button class="add-btn" data-a="add" data-day="'+ui.day+'" data-hour="'+hr+'">+</button>') + 
-         '</div></div>';
-    if(hr === lunchAfter && hr < totalHours){
-      const nextTm = getSlotTime(ui.day, hr+1);
-      const lRange = (tm[1] && nextTm[0]) ? ' ('+tm[1]+' – '+nextTm[0]+')' : '';
-      h += '<div class="lunch-bar">🍽️ Öğle Arası'+lRange+'</div>';
-    }
-  }
-  h += '</div>';
+ // Mobil Liste Görünümü
+ const lunchAfter = isSpecialDay(ui.day) ? Number(S.times.fridayLunchAfter||6) : Number(S.times.normalLunchAfter||5);
+ h += '<div class="schedule-mobile">';
+ for(let hr=1; hr<=totalHours; hr++){
+ const s = S.schedule.find(x => x.day === ui.day && x.hour === hr);
+ const tm = getSlotTime(ui.day, hr);
+ h += '<div class="slot-row"><div class="slot-time">'+hr+'<small>'+(tm[0]||'')+'</small><small>'+(tm[1]||'')+'</small></div><div class="slot-content">' + 
+(s ? lessonCard(s, w) : '<button class="add-btn" data-a="add" data-day="'+ui.day+'" data-hour="'+hr+'">+</button>') + 
+'</div></div>';
+ if(hr === lunchAfter && hr < totalHours){
+ const nextTm = getSlotTime(ui.day, hr+1);
+ const lRange = (tm[1] && nextTm[0]) ? ' ('+tm[1]+' – '+nextTm[0]+')' : '';
+ h += '<div class="lunch-bar">🍽️ Öğle Arası'+lRange+'</div>';
+ }
+ }
+ h += '</div>';
 
-  // Masaüstü Tablo Görünümü
-  h += '<div class="schedule-desktop card sc"><table class="grid"><thead><tr><th>Saat</th>'+adys.map(d=>'<th>'+DAYS[d]+'<br><small>'+fs(ad(wk.s,d))+'</small></th>').join('')+'</tr></thead><tbody>';
-  for(let hr=1; hr<=totalHours; hr++){
-    const nTm = S.times.normal[hr-1] || ['',''];
-    h+='<tr><td class="h">'+hr+'. Ders<small>'+(nTm[0]?nTm[0]+'–'+nTm[1]:'')+'</small></td>';
-    adys.forEach(d=>{
-      const s=S.schedule.find(x=>x.day===d&&x.hour===hr);
-      const dTm=getSlotTime(d,hr);
-      const diffTime = isSpecialDay(d) && dTm[0] && (dTm[0]!==nTm[0] || dTm[1]!==nTm[1]);
-      h+='<td>'+(diffTime?'<div class="cell-time">⏰ '+dTm[0]+'–'+dTm[1]+'</div>':'')+(s?lessonCard(s,w):'<button class="add-btn" data-a="add" data-day="'+d+'" data-hour="'+hr+'">+</button>')+'</td>';
-    });
-    h+='</tr>';
-  }
-  h += '</tbody></table></div>';
-  h += '<button class="add-hour-btn" data-a="addHour">+ Ders Saati Ekle ('+(totalHours+1)+'. Ders)</button>';
-  return h;
+ // Masaüstü Tablo Görünümü
+ h += '<div class="schedule-desktop card sc"><table class="grid"><thead><tr><th>Saat</th>'+adys.map(d=>'<th>'+DAYS[d]+'<br><small>'+fs(ad(wk.s,d))+'</small></th>').join('')+'</tr></thead><tbody>';
+ for(let hr=1; hr<=totalHours; hr++){
+ const nTm = S.times.normal[hr-1] || ['',''];
+ h+='<tr><td class="h">'+hr+'. Ders<small>'+(nTm[0]?nTm[0]+'–'+nTm[1]:'')+'</small></td>';
+ adys.forEach(d=>{
+ const s=S.schedule.find(x=>x.day===d&&x.hour===hr);
+ const dTm=getSlotTime(d,hr);
+ const diffTime = isSpecialDay(d) && dTm[0] && (dTm[0]!==nTm[0] || dTm[1]!==nTm[1]);
+ h+='<td>'+(diffTime?'<div class="cell-time">⏰ '+dTm[0]+'–'+dTm[1]+'</div>':'')+(s?lessonCard(s,w):'<button class="add-btn" data-a="add" data-day="'+d+'" data-hour="'+hr+'">+</button>')+'</td>';
+ });
+ h+='</tr>';
+ }
+ h += '</tbody></table></div>';
+ h += '<button class="add-hour-btn" data-a="addHour">+ Ders Saati Ekle ('+(totalHours+1)+'. Ders)</button>';
+ return h;
 }
 
 function vTrack(){
@@ -433,11 +593,11 @@ function vTrack(){
  if(!pairs.length)return'<div class="card">Önce programınıza ders ekleyin.</div>';
  const cw=curWeek();
  return pairs.map(s=>{
-  const it=W.map(wk=>({wk,n:gn(nk(s.subject,s.cls,wk.i))})), done=it.filter(x=>x.n.st==='done').length, total=S.subjects[s.subject]?S.subjects[s.subject].units.length:W.filter(x=>!x.skip).length,
-  last=it.filter(x=>x.n.st==='done'||x.n.st==='part').pop(), hw=it.filter(x=>x.n.hw&&!x.n.hwDone);
-  return'<div class="card"><h3>'+esc(sname(s.subject))+' · '+esc(s.cls)+'</h3><p class="mut">'+done+' / '+total+' hafta tamamlandı'+(last?'. Son: '+(last.wk.n+'. hafta'):'')+'</p>'+
-  (hw.length?'<div class="pl"><b>Açık Ödevler:</b>'+hw.map(x=>'<div>'+x.wk.n+'. hafta: '+esc(x.n.hw)+'</div>').join('')+'</div>':'')+
-  '<div>'+it.filter(x=>!x.wk.skip).map(x=>'<button class="chip '+(x.n.st||'')+(x.wk.i===cw?' cur':'')+'" data-a="go" data-w="'+x.wk.i+'">'+x.wk.n+'</button>').join('')+'</div></div>'
+ const it=W.map(wk=>({wk,n:gn(nk(s.subject,s.cls,wk.i))})), done=it.filter(x=>x.n.st==='done').length, total=S.subjects[s.subject]?S.subjects[s.subject].units.length:W.filter(x=>!x.skip).length,
+ last=it.filter(x=>x.n.st==='done'||x.n.st==='part').pop(), hw=it.filter(x=>x.n.hw&&!x.n.hwDone);
+ return'<div class="card"><h3>'+esc(sname(s.subject))+' · '+esc(s.cls)+'</h3><p class="mut">'+done+' / '+total+' hafta tamamlandı'+(last?'. Son: '+(last.wk.n+'. hafta'):'')+'</p>'+
+ (hw.length?'<div class="pl"><b>Açık Ödevler:</b>'+hw.map(x=>'<div>'+x.wk.n+'. hafta: '+esc(x.n.hw)+'</div>').join('')+'</div>':'')+
+ '<div>'+it.filter(x=>!x.wk.skip).map(x=>'<button class="chip '+(x.n.st||'')+(x.wk.i===cw?' cur':'')+'" data-a="go" data-w="'+x.wk.i+'">'+x.wk.n+'</button>').join('')+'</div></div>'
  }).join('');
 }
 
@@ -457,11 +617,18 @@ function vData(){
  while(S.times.friday.length<maxH)S.times.friday.push(['','']);
  const fDays=S.times.fridayDays||[4];
 
- return'<div class="card"><h3>Ders Verisi Yükle</h3><input type="file" accept=".json" multiple data-a="file">'+
+ return'<div class="card"><h3>📥 Ders Verisi veya Yedek Yükle</h3>'+
+ '<div id="dropZone" class="drop-zone">'+
+   '<p style="margin:0 0 8px;font-weight:600">JSON dosyanızı buraya sürükleyip bırakın veya seçin</p>'+
+   '<input type="file" accept=".json,application/json" multiple data-a="file">'+
+ '</div>'+
  (ui.msg?'<ul>'+ui.msg.map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul>':'')+
- ks.map(k=>'<div class="row"><span>'+esc(sname(k))+' <span class="mut">('+S.subjects[k].units.length+' hafta satırı)</span></span><span><button data-a="expsub" data-k="'+esc(k)+'">İndir</button> <button data-a="delsub" data-k="'+esc(k)+'">Sil</button></span></div>').join('')+'</div>'+
+ (ks.length?'<div style="margin-top:8px"><b style="font-size:13px">Yüklü Dersler ('+ks.length+'):</b></div>':'')+
+ ks.map(k=>'<div class="row"><span>'+esc(sname(k))+' <span class="mut">('+S.subjects[k].units.length+' hafta satırı)</span></span><span><button data-a="expsub" data-k="'+esc(k)+'">İndir</button> <button data-a="delsub" data-k="'+esc(k)+'" style="color:var(--bad)">Sil</button></span></div>').join('')+'</div>'+
 
- '<div class="card"><h3>Takvim ve Dışa Aktarma</h3><p class="mut">Haftalık ders programınızı Google veya Samsung Takvim\'e aktararak ana ekran widget\'ında görebilirsiniz (tatil haftaları hariç tutulur).</p><div class="bar"><button class="pri" data-a="exportIcs">📅 Takvime Aktar (.ics)</button><button data-a="backup">💾 Tüm Verileri İndir (Yedek)</button></div></div>'+
+ driveArchiveHTML()+
+
+ '<div class="card"><h3>📲 Uygulama Kurulumu ve Yedekleme</h3><p class="mut">DersDar’ı telefon veya bilgisayarınıza uygulama olarak kurabilir, tüm verilerinizi tek dosyada yedekleyebilirsiniz.</p><div class="bar"><button class="pri" data-a="installApp">📲 Cihaza Kur / Rehber</button><button data-a="exportIcs">📅 Takvime Aktar (.ics)</button><button data-a="backup">💾 Tüm Verileri İndir (Yedek)</button></div></div>'+
 
  '<div class="card"><h3>Görünüm ve Sesli Uyarı</h3>'+
  '<label class="cb"><input type="checkbox" data-scb="bell"'+(st.bell?' checked':'')+'><span>Ders başlangıç ve bitişinde sesli uyarı çal (uygulama açıkken)</span></label>'+
@@ -482,40 +649,53 @@ function vData(){
 }
 
 function exportICS(){
-  if(!S.schedule.length)return toast('Önce programınıza ders ekleyin.');
-  const adys=activeDays(), lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DersDar//TR','CALSCALE:GREGORIAN'];
-  const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
-  let count=0;
-  W.forEach(wk=>{
-    if(wk.skip)return;
-    S.schedule.forEach(s=>{
-      if(!adys.includes(s.day))return;
-      const tm=getSlotTime(s.day,s.hour);
-      if(!tm[0]||!tm[1])return;
-      const d=ad(wk.s,s.day);
-      const ymd=d.getFullYear()+f2(d.getMonth()+1)+f2(d.getDate());
-      const dtStart=ymd+'T'+tm[0].replace(':','')+'00';
-      const dtEnd=ymd+'T'+tm[1].replace(':','')+'00';
-      const summary=(sname(s.subject)+' - '+s.cls).replace(/[,;\\]/g,' ');
-      const loc=(s.room||'').replace(/[,;\\]/g,' ');
-      lines.push('BEGIN:VEVENT','UID:dersdar-'+s.id+'-'+ymd+'-'+s.hour+'@dersdar','DTSTAMP:'+stamp,'DTSTART:'+dtStart,'DTEND:'+dtEnd,'SUMMARY:'+summary);
-      if(loc)lines.push('LOCATION:'+loc);
-      lines.push('END:VEVENT');
-      count++;
-    });
-  });
-  if(!count)return toast('Dışa aktarılacak saatli ders bulunamadı.');
-  lines.push('END:VCALENDAR');
-  const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DersDar_Program.ics';a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
-  toast(count+' ders takvim dosyasına aktarıldı.');
+ if(!S.schedule.length)return toast('Önce programınıza ders ekleyin.');
+ const adys=activeDays(), lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DersDar//TR','CALSCALE:GREGORIAN'];
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+ let count=0;
+ W.forEach(wk=>{
+ if(wk.skip)return;
+ S.schedule.forEach(s=>{
+ if(!adys.includes(s.day))return;
+ const tm=getSlotTime(s.day,s.hour);
+ if(!tm[0]||!tm[1])return;
+ const d=ad(wk.s,s.day);
+ const ymd=d.getFullYear()+f2(d.getMonth()+1)+f2(d.getDate());
+ const dtStart=ymd+'T'+tm[0].replace(':','')+'00';
+ const dtEnd=ymd+'T'+tm[1].replace(':','')+'00';
+ const summary=(sname(s.subject)+' - '+s.cls).replace(/[,;\\]/g,' ');
+ const loc=(s.room||'').replace(/[,;\\]/g,' ');
+ lines.push('BEGIN:VEVENT','UID:dersdar-'+s.id+'-'+ymd+'-'+s.hour+'@dersdar','DTSTAMP:'+stamp,'DTSTART:'+dtStart,'DTEND:'+dtEnd,'SUMMARY:'+summary);
+ if(loc)lines.push('LOCATION:'+loc);
+ lines.push('END:VEVENT');
+ count++;
+ });
+ });
+ if(!count)return toast('Dışa aktarılacak saatli ders bulunamadı.');
+ lines.push('END:VCALENDAR');
+ const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DersDar_Program.ics';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ toast(count+' ders takvim dosyasına aktarıldı.');
+}
+
+function bindDropZone(){
+ const dz=$('#dropZone');
+ if(!dz)return;
+ ['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+ ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+ dz.addEventListener('drop',e=>{
+   const fl=[...(e.dataTransfer&&e.dataTransfer.files||[])];
+   if(fl.length)importFiles(fl);
+ });
 }
 
 function render(){
  document.querySelectorAll('nav button, .desktop-nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===ui.view));
  updateBellBadge();
+ updateInstallUI();
  $('#app').innerHTML=({week:vWeek,track:vTrack,plan:vPlan,cls:vCls,data:vData})[ui.view]();
+ bindDropZone();
 }
 
 const A={
@@ -537,28 +717,31 @@ const A={
  addNames(t){const c=t.dataset.c;let n=0;$('#paste').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(l=>{const m=l.match(/^(\d+)[\s.,;\t-]+(.+)$/);(S.classes[c]=S.classes[c]||[]).push({id:uid(),no:m?m[1]:'',name:(m?m[2]:l).trim(),note:''});n++});save();paintDlg();toast(n+' öğrenci eklendi.')},
  delStu(t){if(confirm('Öğrenci listeden silinsin mi?')){S.classes[t.dataset.c]=studs(t.dataset.c).filter(x=>x.id!==t.dataset.id);save();openDlg({type:'cls',c:t.dataset.c})}},
  saveLesson(){const o=ui.dlg,sub=$('#fs').value,cls=$('#fc').value.trim(),room=$('#fr').value.trim();if(!cls)return toast('Sınıf adı girin.');
-  if(o.id){const s=slot(o.id),only=f=>!S.schedule.some(x=>x.id!==s.id&&f(x));
-   if(s.cls!==cls&&only(x=>x.cls===s.cls)){if(S.classes[s.cls]&&!S.classes[cls]){S.classes[cls]=S.classes[s.cls];delete S.classes[s.cls]}Object.keys(S.att).filter(k=>k.startsWith(s.cls+'|')).forEach(k=>{S.att[cls+k.slice(s.cls.length)]=S.att[k];delete S.att[k]})}
-   if((s.cls!==cls||s.subject!==sub)&&only(x=>x.cls===s.cls&&x.subject===s.subject)){const p=s.subject+'|'+s.cls+'|',q=sub+'|'+cls+'|';Object.keys(S.notes).filter(k=>k.startsWith(p)).forEach(k=>{S.notes[q+k.slice(p.length)]=S.notes[k];delete S.notes[k]})}
-   Object.assign(s,{subject:sub,cls,room})}
-  else S.schedule.push({id:uid(),day:o.day,hour:o.hour,subject:sub,cls,room});save();dlg.close()},
+ if(o.id){const s=slot(o.id),only=f=>!S.schedule.some(x=>x.id!==s.id&&f(x));
+ if(s.cls!==cls&&only(x=>x.cls===s.cls)){if(S.classes[s.cls]&&!S.classes[cls]){S.classes[cls]=S.classes[s.cls];delete S.classes[s.cls]}Object.keys(S.att).filter(k=>k.startsWith(s.cls+'|')).forEach(k=>{S.att[cls+k.slice(s.cls.length)]=S.att[k];delete S.att[k]})}
+ if((s.cls!==cls||s.subject!==sub)&&only(x=>x.cls===s.cls&&x.subject===s.subject)){const p=s.subject+'|'+s.cls+'|',q=sub+'|'+cls+'|';Object.keys(S.notes).filter(k=>k.startsWith(p)).forEach(k=>{S.notes[q+k.slice(p.length)]=S.notes[k];delete S.notes[k]})}
+ Object.assign(s,{subject:sub,cls,room})}
+ else S.schedule.push({id:uid(),day:o.day,hour:o.hour,subject:sub,cls,room});save();dlg.close()},
  delsub(t){if(confirm('Silinsin mi?')){delete S.subjects[t.dataset.k];save();render()}},
  expsub(t){const k=t.dataset.k;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({[k]:S.subjects[k]},null,2)],{type:'application/json'}));a.download=k+'.json';a.click()},
  async backup(){const f=new File([JSON.stringify(Object.assign({app:'dersim3'},S),null,2)],'DersDar_Yedek_'+iso(new Date())+'.json',{type:'application/json'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'DersDar yedek'});return}catch(e){if(e.name==='AbortError')return}}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)},
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'DersDar yedek'});return}catch(e){if(e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)},
  exportIcs(){exportICS()},
  schedTab(t){ui.schedTab=t.dataset.tab;render()},
+ packCat(t){ui.packCat=t.dataset.cat;render()},
+ installApp(){triggerInstall()},
+ dismissInstall(){S.settings.hideInstallBanner=true;save();render()},
  copyNormalToFri(){S.times.friday=S.times.normal.map(x=>[...x]);save();render();toast('Normal gün saatleri kopyalandı.');},
  testBell(){unlockAudio();playChime('start');toast(S.settings.bell?'Zil sesi test edildi (Açık).':'Zil sesi test edildi (Ayarlardan açabilirsiniz).');},
  rules(){
-   try{
-     const r=JSON.parse($('#rules').value), ok=/^\d{4}-\d\d-\d\d$/;
-     if(!ok.test(r.start)||!ok.test(r.end)||!Array.isArray(r.skip)||!Array.isArray(r.labels))throw 0;
-     const old=S.rules; S.rules=r; const w=weeks();
-     if(!w.length){S.rules=old;throw 0}
-     W=w; ui.week=Math.min(ui.week,W.length-1); save(); render(); toast('Takvim kuralları kaydedildi.');
-   }catch(e){toast('Geçersiz biçim! Tarihler YYYY-AA-GG olmalı.');}
+ try{
+ const r=JSON.parse($('#rules').value), ok=/^\d{4}-\d\d-\d\d$/;
+ if(!ok.test(r.start)||!ok.test(r.end)||!Array.isArray(r.skip)||!Array.isArray(r.labels))throw 0;
+ const old=S.rules; S.rules=r; const w=weeks();
+ if(!w.length){S.rules=old;throw 0}
+ W=w; ui.week=Math.min(ui.week,W.length-1); save(); render(); toast('Takvim kuralları kaydedildi.');
+ }catch(e){toast('Geçersiz biçim! Tarihler YYYY-AA-GG olmalı.');}
  },
  print(){window.print()}
 };
@@ -581,14 +764,89 @@ document.addEventListener('change',e=>{const t=e.target;
 });
 window.addEventListener('hashchange',()=>{ui.view=viewFromHash();if(dlg.open)dlg.close();render()});
 
+function normalizeWeekRow(x){
+ const o={};
+ for(const f in x){
+   if(typeof x[f]==='string'||typeof x[f]==='number')o[f]=String(x[f]);
+ }
+ /* Alternatif Yıllık Plan JSON şeması (haftalikPlanlar) desteği */
+ if(!o.unit && (x.unite || x.uniteTema)) o.unit=String(x.unite || x.uniteTema);
+ if(!o.content && x.konu) o.content=String(x.konu);
+ if(!o.keywords){
+   if(Array.isArray(x.anahtarKavramlar)) o.keywords=x.anahtarKavramlar.map(s=>String(s).replace(/,\s*$/,'').trim()).filter(Boolean).join(', ');
+   else if(x.anahtarKavramlarHam) o.keywords=String(x.anahtarKavramlarHam).replace(/\n+/g,' ');
+ }
+ if(!o.outcomes){
+   const parts=[];
+   if(Array.isArray(x.ogrenmeCiktilari)){
+     x.ogrenmeCiktilari.forEach(oc=>{
+       if(typeof oc==='string') parts.push(oc);
+       else if(oc&&typeof oc==='object'){
+         const head=[oc.kod,oc.metin].filter(Boolean).join('. ');
+         if(head) parts.push(head);
+         if(Array.isArray(oc.surecBilesenleri)) oc.surecBilesenleri.forEach(sb=>parts.push(String(sb)));
+       }
+     });
+   }else if(Array.isArray(x.kazanimlar)){
+     x.kazanimlar.forEach(kz=>parts.push(String(kz)));
+   }else if(x.ogrenmeCiktilariHam||x.kazanimHam){
+     parts.push(String(x.ogrenmeCiktilariHam||x.kazanimHam));
+     if(x.surecBilesenleriHam) parts.push(String(x.surecBilesenleriHam));
+   }
+   if(parts.length) o.outcomes=parts.join('\n');
+ }
+ if(!o.assessment && (x.olcmekVeDegerlendirme||x.olcmeDegerlendirme)) o.assessment=String(x.olcmekVeDegerlendirme||x.olcmeDegerlendirme);
+ if(!o.explanation && x.kazanimAciklamasi) o.explanation=String(x.kazanimAciklamasi);
+ if(!o.methods && Array.isArray(x.yontemVeTeknikler)) o.methods=x.yontemVeTeknikler.join(', ');
+ if(!o.days && Array.isArray(x.belirliGunVeHaftalar)) o.days=x.belirliGunVeHaftalar.join(' ');
+ if(x.programlarArasiBilesenler && typeof x.programlarArasiBilesenler==='object'){
+   const pab=x.programlarArasiBilesenler;
+   if(!o.sdb && Array.isArray(pab.sosyalDuygusalOgrenmeBecerileri)) o.sdb=pab.sosyalDuygusalOgrenmeBecerileri.join(' ');
+   if(!o.values && Array.isArray(pab.degerler)) o.values=pab.degerler.join(' ');
+   if(!o.literacy && Array.isArray(pab.okuryazarlikBecerileri)) o.literacy=pab.okuryazarlikBecerileri.join(' ');
+ }
+ if(x.farklilastirma && typeof x.farklilastirma==='object'){
+   if(!o.enrich && x.farklilastirma.zenginlestirme) o.enrich=String(x.farklilastirma.zenginlestirme);
+   if(!o.support && x.farklilastirma.destekleme) o.support=String(x.farklilastirma.destekleme);
+ }
+ return Object.assign({unit:'',content:'',keywords:'',outcomes:''},o);
+}
+
 async function importFiles(files){const msg=[];
  for(const f of files){try{const j=JSON.parse(await f.text());
-  if(j&&j.app==='dersim3'){if(!confirm(f.name+' tam bir yedek. Mevcut tüm veriler bununla değiştirilsin mi?')){msg.push(f.name+': iptal edildi');continue}
-   delete j.app;S=Object.assign(defaults(),fixRules(j));W=weeks();if(!W.length){S.rules=defRules();W=weeks()}ui.week=Math.min(ui.week,W.length-1);msg.push(f.name+': yedek geri yüklendi');continue}
-  const ks=Object.keys(j).filter(k=>j[k]&&Array.isArray(j[k].units));if(!ks.length)throw new Error('“units” listesi içeren ders bulunamadı');
-  ks.forEach(k=>{const u=j[k].units.filter(x=>x&&typeof x==='object');S.subjects[k]={name:j[k].name||k,units:u.map(x=>{const o={};for(const f in x)if(typeof x[f]==='string'||typeof x[f]==='number')o[f]=String(x[f]);return Object.assign({unit:'',content:'',keywords:'',outcomes:''},o)})};msg.push(f.name+': “'+k+'” yüklendi ('+u.length+' hafta satırı)')})
+ if(j&&j.app==='dersim3'){if(!confirm(f.name+' tam bir yedek. Mevcut tüm veriler bununla değiştirilsin mi?')){msg.push(f.name+': iptal edildi');continue}
+ delete j.app;S=Object.assign(defaults(),fixRules(j));W=weeks();if(!W.length){S.rules=defRules();W=weeks()}ui.week=Math.min(ui.week,W.length-1);msg.push(f.name+': yedek geri yüklendi');continue}
+
+ /* Format 1: Standart DersDar şeması { "Ders Anahtarı": { name, units: [...] } } */
+ const ks=Object.keys(j).filter(k=>j[k]&&Array.isArray(j[k].units));
+ if(ks.length){
+   ks.forEach(k=>{
+     const u=j[k].units.filter(x=>x&&typeof x==='object');
+     S.subjects[k]={name:j[k].name||k,units:u.map(normalizeWeekRow)};
+     msg.push(f.name+': “'+k+'” yüklendi ('+u.length+' hafta satırı)');
+   });
+   continue;
+ }
+
+ /* Format 2: Yıllık Plan şeması { meta: { ders, sinif, mufredatModeli }, haftalikPlanlar: [...] } */
+ if(j&&Array.isArray(j.haftalikPlanlar)){
+   const meta=j.meta||{};
+   const clsPrefix=meta.sinif?meta.sinif+'. Sınıf ':'';
+   const baseTitle=(clsPrefix+(meta.ders||f.name.replace(/\.json$/i,''))).trim();
+   const modelTag=meta.mufredatModeli?' ('+meta.mufredatModeli+')':'';
+   const key=baseTitle;
+   const fullName=baseTitle+modelTag;
+   const u=j.haftalikPlanlar.filter(x=>x&&typeof x==='object'&&x.tur!=='tatil'&&x.tur!=='ara_tatil'&&x.haftaNo!=null);
+   if(!u.length)throw new Error('“haftalikPlanlar” içinde geçerli hafta satırı bulunamadı');
+   S.subjects[key]={name:fullName,units:u.map(normalizeWeekRow)};
+   msg.push(f.name+': “'+fullName+'” yüklendi ('+u.length+' hafta satırı)');
+   continue;
+ }
+
+ throw new Error('Geçerli müfredat yapısı (“units” veya “haftalikPlanlar”) bulunamadı');
  }catch(e){msg.push(f.name+': HATA – '+e.message)}}
  save();ui.msg=msg;render()}
+
 render();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();

@@ -1,51 +1,26 @@
 {
-  "name": "DersDar",
+  "name": "DersDar – Haftalık Ders ve Kazanım Takibi",
   "short_name": "DersDar",
-  "description": "Haftalık ders, kazanım ve sınıf takibi",
-  "start_url": "./",
+  "description": "Öğretmenler için çevrimdışı çalışan haftalık ders programı, kazanım ve sınıf takip uygulaması.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eef1f5",
-  "theme_color": "#0f5bd0",
+  "background_color": "#f4f6f9",
+  "theme_color": "#1d4ed8",
+  "orientation": "any",
   "lang": "tr",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Bugünün Programı",
-      "short_name": "Program",
-      "url": "./#program",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Sınıf Takibi",
-      "short_name": "Takip",
-      "url": "./#yoklama",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Müfredat",
-      "short_name": "Müfredat",
-      "url": "./#mufredat",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
-    },
-    {
-      "name": "Sınıflar",
-      "short_name": "Sınıflar",
-      "url": "./#siniflar",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
