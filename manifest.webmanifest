@@ -1,4 +1,5 @@
 {
+  "id": "./index.html",
   "name": "DersDar – Haftalık Ders ve Kazanım Takibi",
   "short_name": "DersDar",
   "description": "Öğretmenler için çevrimdışı çalışan haftalık ders programı, kazanım ve sınıf takip uygulaması.",
@@ -9,18 +10,15 @@
   "theme_color": "#1d4ed8",
   "orientation": "any",
   "lang": "tr",
+  "categories": ["education", "productivity"],
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Haftalık Program", "short_name": "Program", "url": "./index.html#program", "icons": [{"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Sınıflar ve Öğrenciler", "short_name": "Sınıflar", "url": "./index.html#siniflar", "icons": [{"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Veri ve Ayarlar", "short_name": "Ayarlar", "url": "./index.html#ayarlar", "icons": [{"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"}]}
   ]
 }

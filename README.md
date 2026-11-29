@@ -1,9 +1,18 @@
-Haftalık Program ve Takvim: Öğretim yılı takvimi, tatil haftaları ve özel etiketlerle haftalar arasında gezinebilir, ders saatlerini ve programımızı düzenleyip yazdırabiliriz.
+# DersDar
 
-Müfredat ve Kazanım Takibi: Yüklediğimiz ders JSON planları üzerinden haftanın ünite, konu, kavram ve öğrenme çıktılarını görebilir; süreç bileşenlerini işaretleyerek işlenme durumunu (İşlendi, Kısmen, İşlenmedi) kaydedebiliriz.
+Öğretmenler için çevrimdışı çalışan haftalık ders programı, müfredat/kazanım takibi, yoklama ve not uygulaması.
 
-Not ve Ödev Takibi: Her ders ve hafta için Nerede Kaldım, Ödev ve kişisel not alanlarını kullanabilir, önceki haftalardaki notlara bakıp ödev kontrolünü işaretleyebiliriz.
+**Adres:** https://umitterzi.github.io/DersDar/
 
-Sınıf ve Yoklama: Sınıf listelerini yapıştırarak ekleyebilir, ders bazında yoklama alabilir, öğrenci notlarını ve devamsızlık saatlerini takip edebiliriz.
+## Kurulum
+- Android (Chrome): ⋮ menü → *Uygulamayı yükle*. iPhone (Safari): Paylaş → *Ana Ekrana Ekle*.
+- Uygulama içinde **Veri ve Ayarlar → Hazır DKAB planlarını yükle** ile 4–12. sınıf planları tek dokunuşla eklenir.
 
-Saat Çizelgesi, Zil Uyarısı ve Yedekleme: Normal ve Cuma/özel gün saatlerini ayrı düzenleyebilir, uygulama açıkken ders başlangıç-bitişlerinde sesli uyarı alabilir, programı .ics olarak takvime aktarabilir ve tüm verilerimizi JSON yedek olarak indirip koruyabiliriz.
+## Özellikler
+Haftalık program (Cuma/özel gün saatleri, tatil ve resmî tatil günleri, "Şimdi/Sıradaki ders"), ders başlangıç-bitiş sesli/titreşimli uyarı (uygulama açıkken), kazanım ve süreç bileşeni takibi, nerede kaldım/ödev/not, sınıf listesi ve yoklama, .ics aktarma, yedekleme, yıllık plan ve program yazdırma.
+
+## Gizlilik
+Tüm veriler yalnızca kendi cihazınızdaki tarayıcı depolamasında tutulur; sunucuya gönderilmez. Yedek dosyası öğrenci bilgisi içerir, kişisel veri olarak koruyun.
+
+## Dosyalar
+`index.html`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `DKAB_Tum_Siniflar.json` (aynı klasörde yayınlanmalı).
