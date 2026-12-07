@@ -1,0 +1,15 @@
+{
+  "surum": 1,
+  "guncelleme": "2026-12-06",
+  "aciklama": "Her yıl MEB çalışma takvimi yayımlanınca ilgili öğretim yılı eklenir. Uygulama bu dosyayı bulursa kullanıcıya 'Takvimi uygula' önerir.",
+  "takvimler": {
+    "2026-2027": {
+      "kaynak": "MEB 2026/68 sayılı genelge (13 Haziran 2026)",
+      "start": "2026-09-14",
+      "end": "2027-06-25",
+      "skip": [["2026-11-16","2026-11-20"],["2027-01-25","2027-02-05"],["2027-03-08","2027-03-12"]],
+      "labels": [["2026-11-16","2026-11-20","Ara tatil"],["2027-01-25","2027-02-05","Yarıyıl tatili"],["2027-03-08","2027-03-12","Ara tatil"]],
+      "off": [["2026-10-29","Cumhuriyet Bayramı"],["2027-01-01","Yılbaşı Tatili"],["2027-03-09","Ramazan Bayramı"],["2027-03-10","Ramazan Bayramı"],["2027-03-11","Ramazan Bayramı"],["2027-04-23","Ulusal Egemenlik ve Çocuk Bayramı"],["2027-05-17","Kurban Bayramı"],["2027-05-18","Kurban Bayramı"],["2027-05-19","Atatürk’ü Anma, Gençlik ve Spor Bayramı"]]
+    }
+  }
+}
